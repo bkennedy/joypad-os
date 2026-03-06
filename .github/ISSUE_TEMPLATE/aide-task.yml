@@ -1,0 +1,42 @@
+name: Aide Task
+description: Engineering task for Aide implementation.
+title: "[Aide][Task] "
+labels:
+  - aide
+  - task
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Clear technical goal.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation Notes
+      description: Files, modules, and approach.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      placeholder: |
+        - [ ] Tests updated
+        - [ ] Docs updated
+        - [ ] Acceptance criteria met
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true

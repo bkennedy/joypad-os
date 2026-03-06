@@ -1,0 +1,47 @@
+[
+  {
+    "title": "[Aide][Task] Configure Supabase project and migration flow",
+    "body": "Set up Supabase projects (dev/prod), migration tooling, secrets management, and baseline schema deployment pipeline.",
+    "labels": ["aide", "task", "track/platform-scale", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Member identity verification workflow",
+    "body": "Implement identity verification for members with clear states, retries, and manual review hooks.",
+    "labels": ["aide", "feature", "track/identity-trust", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Helper onboarding + manual approval queue",
+    "body": "Build helper application flow with document upload, background-check status, and admin approval before activation.",
+    "labels": ["aide", "feature", "track/identity-trust", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Booking flow (ASAP + scheduled + bids)",
+    "body": "Implement member booking creation with both instant and bid-based flows including recurring booking support.",
+    "labels": ["aide", "feature", "track/booking-matching", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Matching engine v1",
+    "body": "Implement helper ranking based on budget fit, helper base rate, ratings, service area, and availability.",
+    "labels": ["aide", "feature", "track/booking-matching", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Stripe Connect auth/capture and payouts",
+    "body": "Implement payment authorization and capture, commissions, tip passthrough, weekly payouts, and instant cash-out option.",
+    "labels": ["aide", "feature", "track/payment-payout", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Geo discovery map + live tracking",
+    "body": "Integrate Mapbox for nearby helper discovery and live in-progress tracking with ETA updates.",
+    "labels": ["aide", "feature", "track/booking-matching", "priority/p1"]
+  },
+  {
+    "title": "[Aide][Feature] Admin RBAC + operations modules",
+    "body": "Implement role-based admin permissions and modules for users, bookings, payouts, disputes, and verification.",
+    "labels": ["aide", "feature", "track/operations", "priority/p0"]
+  },
+  {
+    "title": "[Aide][Feature] Support dashboard (chat + tickets)",
+    "body": "Implement support operations with in-app chat queues and email/ticket handling workflows.",
+    "labels": ["aide", "feature", "track/operations", "priority/p1"]
+  }
+]

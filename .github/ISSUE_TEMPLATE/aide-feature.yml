@@ -1,0 +1,61 @@
+name: Aide Feature
+description: Track a new feature for the Aide web app.
+title: "[Aide][Feature] "
+labels:
+  - aide
+  - feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or business problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Define exactly what is in and out for this issue.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Bullet list of testable outcomes.
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Related issues, blockers, or required integrations.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Delivery Track
+      options:
+        - Product Surface
+        - Identity and Trust
+        - Booking and Matching
+        - Payment and Payout
+        - Operations
+        - Platform Scale
+        - QA and Release
+    validations:
+      required: true
