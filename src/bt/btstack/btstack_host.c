@@ -399,6 +399,7 @@ static void hids_client_handler(uint8_t packet_type, uint16_t channel, uint8_t *
 static void hid_host_packet_handler(uint8_t packet_type, uint16_t channel, uint8_t *packet, uint16_t size);
 static ble_connection_t* find_connection_by_handle(hci_con_handle_t handle);
 static ble_connection_t* find_free_connection(void);
+static void ble_update_scan_after_ready(const char* source);
 static void start_hids_client(ble_connection_t *conn);
 static void register_ble_hid_listener(hci_con_handle_t con_handle);
 static void register_switch2_hid_listener(hci_con_handle_t con_handle);
@@ -2322,8 +2323,7 @@ static void register_ble_hid_listener(hci_con_handle_t con_handle)
     printf("[BTSTACK_HOST] BLE HID listener registered, conn_index=%d\n", conn->conn_index);
 
     // Notify bthid layer that device is ready
-    btstack_host_stop_scan();
-    scan_timeout_end = 0;
+    ble_update_scan_after_ready("BLE HID listener");
     printf("[BTSTACK_HOST] Calling bt_on_hid_ready(%d) for BLE device '%s'\n", conn->conn_index, conn->name);
     bt_on_hid_ready(conn->conn_index);
 }
@@ -2435,8 +2435,7 @@ static void switch2_ccc_write_callback(uint8_t packet_type, uint16_t channel, ui
             bthid_update_device_info(conn->conn_index, conn->name, conn->vid, conn->pid);
 
             // Notify bthid layer that device is ready
-            btstack_host_stop_scan();
-            scan_timeout_end = 0;
+            ble_update_scan_after_ready("Switch 2 BLE");
             printf("[SW2_BLE] Calling bt_on_hid_ready(%d) for Switch 2 device\n", conn->conn_index);
             bt_on_hid_ready(conn->conn_index);
         }
@@ -3018,8 +3017,7 @@ static void hids_client_handler(uint8_t packet_type, uint16_t channel, uint8_t *
                     }
 
                     // Notify bthid layer that device is ready
-                    btstack_host_stop_scan();
-                    scan_timeout_end = 0;
+                    ble_update_scan_after_ready("HIDS client");
                     printf("[BTSTACK_HOST] Calling bt_on_hid_ready(%d) for BLE device '%s'\n",
                            conn->conn_index, conn->name);
                     bt_on_hid_ready(conn->conn_index);
@@ -3086,6 +3084,20 @@ static ble_connection_t* find_free_connection(void)
         }
     }
     return NULL;
+}
+
+static void ble_update_scan_after_ready(const char* source)
+{
+    if (find_free_connection() != NULL) {
+        printf("[BTSTACK_HOST] %s: BLE slot available, continuing scan for additional controllers\n",
+               source);
+        btstack_host_start_scan();
+        return;
+    }
+
+    printf("[BTSTACK_HOST] %s: BLE slots full, stopping scan\n", source);
+    btstack_host_stop_scan();
+    scan_timeout_end = 0;
 }
 
 // ============================================================================
